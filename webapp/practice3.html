@@ -1,0 +1,27 @@
+<form id="paragraphform">
+    <p>Enter a password two times</p>
+    <input id="a">
+    <input id="b">
+    <button type="submit">Submit</button>
+</form>
+<p id="c"></p>
+<script>
+    document.getElementById("paragraphform").addEventListener("submit",function(submit) {
+        submit.preventDefault()
+        a = document.getElementById("a").value
+        b = document.getElementById("b").value
+        document.getElementById("c").innerHTML = ""
+        if (a.length < 8 || b.length < 8) {
+            document.getElementById("c").innerHTML += "The password is not at least eight characters long"
+        }
+        if (a != b) {
+            if (document.getElementById("c").innerHTML != "") {
+                document.getElementById("c").innerHTML += "<br>"
+            }
+            document.getElementById("c").innerHTML += "Two passwords are different"
+        }
+        if (document.getElementById("c").innerHTML == "") {
+            document.getElementById("c").innerHTML = "Two passwords are matched"
+        }
+    })
+</script>

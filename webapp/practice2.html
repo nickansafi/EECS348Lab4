@@ -1,0 +1,35 @@
+<p id=paragraph>You can change the color of this paragraph, and the color and width of the border.</p>
+<form id="paragraphform">
+    <p>Enter a paragraph color, which should be three numbers separated by commas</p>
+    <input id="paragraphinput">
+    <button type="submit">Submit</button>
+</form>
+<form id="borderform">
+    <p>Enter a border color, which should be three numbers separated by commas</p>
+    <input id="borderinput">
+    <button type="submit">Submit</button>
+</form>
+<form id="widthform">
+    <p>Enter a border width, which should be one number</p>
+    <input id="widthinput">
+    <button type="submit">Submit</button>
+</form>
+<script>
+    document.getElementById("paragraphform").addEventListener("submit",function(submit) {
+        submit.preventDefault()
+        document.getElementById("paragraph").style.color = "rgb(" + document.getElementById("paragraphinput").value + ")"
+    })
+    document.getElementById("borderform").addEventListener("submit",function(submit) {
+        submit.preventDefault()
+        document.getElementById("paragraph").style.border = "1px solid rgb(" + document.getElementById("borderinput").value + ")"
+    })
+    document.getElementById("widthform").addEventListener("submit",function(submit) {
+        submit.preventDefault()
+        document.getElementById("paragraph").style.width = document.getElementById("widthinput").value + "px"
+    })
+</script>
+<style>
+    #paragraph {
+        border: 1px solid rgb(0,0,0)
+    }
+</style>
